@@ -1,0 +1,7 @@
+platform(
+    name = "pi_zero",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:armv7", # Matches toolchains_llvm's arm-linux-gnueabihf toolchain. We hijack it.
+    ],
+)

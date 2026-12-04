@@ -5,6 +5,7 @@
 /bazel-bin/
 /bazel-out/
 /bazel-testlogs/
+/sysroot/
 
 # C/C++ build artifacts
 *.o
