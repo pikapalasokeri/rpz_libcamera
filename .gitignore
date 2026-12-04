@@ -1,0 +1,32 @@
+# Bazel output symlinks and generated files
+/bazel-*
+
+# Bazel convenience symlinks (in case they are not covered above)
+/bazel-bin/
+/bazel-out/
+/bazel-testlogs/
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Generated compilation database
+/compile_commands.json
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
