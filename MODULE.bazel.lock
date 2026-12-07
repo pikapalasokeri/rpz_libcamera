@@ -227,7 +227,7 @@
   "moduleExtensions": {
     "//modules:libcamera-dev.bzl%libcamera_dev": {
       "general": {
-        "bzlTransitiveDigest": "JFX6dJorxgw/1zNzA3TdxfiRia7qSsDzq87V1ERVwXA=",
+        "bzlTransitiveDigest": "0pxYNlXNel/WCRFkY4VYasuYM/haBHq6NrHH8TIqOaA=",
         "usagesDigest": "xlBSgTNIWXiaITiw0kufbZVtNmdUIQ3UIHaHB8obwM8=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
@@ -248,7 +248,7 @@
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.7.2-1_amd64.deb"
               ],
               "sha256": "6db7b719a125adcdbb9c1228b884bf5daeee3157f049c784ad6189be11cbe137",
-              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera/libcamera\"],\n    deps = [\n        \"@libcamera_x86//:so_libs\",\n        \"@libcamera_x86//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera\"],\n    deps = [\n        \"@libcamera_x86//:so_libs\",\n        \"@libcamera_x86//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
             }
           }
         }

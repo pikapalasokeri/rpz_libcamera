@@ -34,7 +34,7 @@ load("@rules_cc//cc:defs.bzl", "cc_library")
 cc_library(
     name = "libcamera_dev",
     hdrs = glob(["usr/include/libcamera/libcamera/**/*.h"]),
-    includes = ["usr/include/libcamera/libcamera"],
+    includes = ["usr/include/libcamera"],
     deps = [
         "@libcamera_x86//:so_libs",
         "@libcamera_x86//:base_so_libs",
