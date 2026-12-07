@@ -225,6 +225,35 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//modules:libcamera-dev.bzl%libcamera_dev": {
+      "general": {
+        "bzlTransitiveDigest": "JFX6dJorxgw/1zNzA3TdxfiRia7qSsDzq87V1ERVwXA=",
+        "usagesDigest": "xlBSgTNIWXiaITiw0kufbZVtNmdUIQ3UIHaHB8obwM8=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "libcamera_x86": {
+            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "attributes": {
+              "urls": [
+                "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera0.7_0.7.2-1_amd64.deb"
+              ],
+              "sha256": "fb477385637c8afabdd3089a78333964144394872897aec3b31a0b65020eefdb",
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_import\")\n\n# Expose the versioned .so files (adjust path for arm64 vs amd64 if needed)\ncc_import(\n    name = \"so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera.so.0.7.2\",\n    visibility = [\"@libcamera_dev_x86//:__pkg__\"],\n)\n\ncc_import(\n    name = \"base_so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera-base.so.0.7.2\",\n    visibility = [\"@libcamera_dev_x86//:__pkg__\"],\n)\n"
+            }
+          },
+          "libcamera_dev_x86": {
+            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "attributes": {
+              "urls": [
+                "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.7.2-1_amd64.deb"
+              ],
+              "sha256": "6db7b719a125adcdbb9c1228b884bf5daeee3157f049c784ad6189be11cbe137",
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera/libcamera\"],\n    deps = [\n        \"@libcamera_x86//:so_libs\",\n        \"@libcamera_x86//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          }
+        }
+      }
+    },
     "@@rules_kotlin+//src/main/starlark/core/repositories:bzlmod_setup.bzl%rules_kotlin_extensions": {
       "general": {
         "bzlTransitiveDigest": "WDuVCwqV73DvcHB5Of+02lhUZgPxr9MqtpvMRyUi0eQ=",

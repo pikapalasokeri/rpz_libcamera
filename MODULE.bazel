@@ -47,3 +47,6 @@ llvm.sysroot(
 )
 use_repo(llvm, "llvm_toolchain")
 register_toolchains("@llvm_toolchain//:all")
+
+libcamera_dev = use_extension("//modules:libcamera-dev.bzl", "libcamera_dev")
+use_repo(libcamera_dev, "libcamera_dev_x86")
