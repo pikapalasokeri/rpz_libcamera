@@ -3,5 +3,5 @@ load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 cc_binary(
     name = "hello_world",
     srcs = ["src/hello_world.cpp"],
-    deps = ["@libcamera_dev_x86//:libcamera_dev"],
+    deps = ["//modules:libcamera_dev"],
 )

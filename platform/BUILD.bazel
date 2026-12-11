@@ -5,3 +5,11 @@ platform(
         "@platforms//cpu:armv7", # Matches toolchains_llvm's arm-linux-gnueabihf toolchain. We hijack it.
     ],
 )
+
+config_setting(
+    name = "is_pi_zero",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:armv7",
+    ],
+)

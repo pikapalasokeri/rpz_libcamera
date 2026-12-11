@@ -227,28 +227,48 @@
   "moduleExtensions": {
     "//modules:libcamera-dev.bzl%libcamera_dev": {
       "general": {
-        "bzlTransitiveDigest": "Ciurkfl0mPTm6xdjPTbZmfkp8yGinzp9L5ZnnH3/xjk=",
+        "bzlTransitiveDigest": "bhjwYS79AsG40YqOBtgSz29Q29vJ6665DjO2impV+0w=",
         "usagesDigest": "xlBSgTNIWXiaITiw0kufbZVtNmdUIQ3UIHaHB8obwM8=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
-          "libcamera_x86": {
+          "libcamera_amd64": {
             "repoRuleId": "@@//:deb_package.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera0.7_0.7.2-1_amd64.deb"
               ],
               "sha256": "fb477385637c8afabdd3089a78333964144394872897aec3b31a0b65020eefdb",
-              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_import\")\n\n# Expose the versioned .so files (adjust path for arm64 vs amd64 if needed)\ncc_import(\n    name = \"so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera.so.0.7\",\n    deps = [\":base_so_libs\"],\n    visibility = [\"@libcamera_dev_x86//:__pkg__\"],\n)\n\ncc_import(\n    name = \"base_so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera-base.so.0.7\",\n    visibility = [\"@libcamera_dev_x86//:__pkg__\"],\n)\n"
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_import\")\n\n# Expose the versioned .so files (adjust path for arm64 vs amd64 if needed)\ncc_import(\n    name = \"so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera.so.0.7\",\n    deps = [\":base_so_libs\"],\n    visibility = [\"@libcamera_dev_amd64//:__pkg__\"],\n)\n\ncc_import(\n    name = \"base_so_libs\",\n    shared_library = \"usr/lib/x86_64-linux-gnu/libcamera-base.so.0.7\",\n    visibility = [\"@libcamera_dev_amd64//:__pkg__\"],\n)\n"
             }
           },
-          "libcamera_dev_x86": {
+          "libcamera_dev_amd64": {
             "repoRuleId": "@@//:deb_package.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.7.2-1_amd64.deb"
               ],
               "sha256": "6db7b719a125adcdbb9c1228b884bf5daeee3157f049c784ad6189be11cbe137",
-              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera\"],\n    deps = [\n        \"@libcamera_x86//:so_libs\",\n        \"@libcamera_x86//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera\"],\n    deps = [\n        \"@libcamera_amd64//:so_libs\",\n        \"@libcamera_amd64//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
+            }
+          },
+          "libcamera_armhf": {
+            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "attributes": {
+              "urls": [
+                "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera0.7_0.7.2-1_armhf.deb"
+              ],
+              "sha256": "3171e4f51bdf873c052b2fc98e678fb5a0dd61ab76040a4d4be384c983e94cf6",
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_import\")\n\n# Expose the versioned .so files (adjust path for arm64 vs amd64 if needed)\ncc_import(\n    name = \"so_libs\",\n    shared_library = \"usr/lib/arm-linux-gnueabihf/libcamera.so.0.7\",\n    deps = [\":base_so_libs\"],\n    visibility = [\"@libcamera_dev_armhf//:__pkg__\"],\n)\n\ncc_import(\n    name = \"base_so_libs\",\n    shared_library = \"usr/lib/arm-linux-gnueabihf/libcamera-base.so.0.7\",\n    visibility = [\"@libcamera_dev_armhf//:__pkg__\"],\n)\n"
+            }
+          },
+          "libcamera_dev_armhf": {
+            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "attributes": {
+              "urls": [
+                "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.7.2-1_armhf.deb"
+              ],
+              "sha256": "98d4d369e5e4e7fd3e7d5017b658d14be56faa5ccac410a4202fb0f09851a920",
+              "build_file_content": "\nload(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\ncc_library(\n    name = \"libcamera_dev\",\n    hdrs = glob([\"usr/include/libcamera/libcamera/**/*.h\"]),\n    includes = [\"usr/include/libcamera\"],\n    deps = [\n        \"@libcamera_armhf//:so_libs\",\n        \"@libcamera_armhf//:base_so_libs\",\n    ],\n    visibility = [\"//visibility:public\"],\n)\n"
             }
           }
         }
