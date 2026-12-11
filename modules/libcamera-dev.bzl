@@ -12,13 +12,14 @@ load("@rules_cc//cc:defs.bzl", "cc_import")
 # Expose the versioned .so files (adjust path for arm64 vs amd64 if needed)
 cc_import(
     name = "so_libs",
-    shared_library = "usr/lib/x86_64-linux-gnu/libcamera.so.0.7.2",
+    shared_library = "usr/lib/x86_64-linux-gnu/libcamera.so.0.7",
+    deps = [":base_so_libs"],
     visibility = ["@libcamera_dev_x86//:__pkg__"],
 )
 
 cc_import(
     name = "base_so_libs",
-    shared_library = "usr/lib/x86_64-linux-gnu/libcamera-base.so.0.7.2",
+    shared_library = "usr/lib/x86_64-linux-gnu/libcamera-base.so.0.7",
     visibility = ["@libcamera_dev_x86//:__pkg__"],
 )
 """,
