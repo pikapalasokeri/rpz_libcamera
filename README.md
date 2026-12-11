@@ -1,7 +1,15 @@
 # rpz_libcamera
 
+rpz_libcamera is a small repo for me to
+* experiment with libcamera on a raspberry pi zero, and
+* practice bazel.
+
+The repo currently only contains a way to build and link a libcamera application on host (amd64) and target (raspberry pi zero) platforms:
+* `bazel build //:hello_world`
+* `bazel build //:hello_world --platforms=//platform:pi_zero`
+
 ## System provided packages
 
-Sorry, but the system must provide:
+I'm so so sorry, but the system must provide:
 * liblttng-ust-dev
 * libcamera0.0.3 (if cross-compiling and deploying to raspberry pi, unless you also deploy libcamera)
