@@ -227,12 +227,12 @@
   "moduleExtensions": {
     "//modules:libcamera-dev.bzl%libcamera_dev": {
       "general": {
-        "bzlTransitiveDigest": "1i+rEj+2TOL2upmfXpZ2ncnctFrEpnYt6MPbwQz2gx4=",
+        "bzlTransitiveDigest": "HaOfcq2NcsMnMVR/Cn92k9spFiCTWwhMX6MYvIviXCg=",
         "usagesDigest": "xlBSgTNIWXiaITiw0kufbZVtNmdUIQ3UIHaHB8obwM8=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "libcamera_amd64": {
-            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "repoRuleId": "@@//modules:deb_archive.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera0.0.3_0.0.3-6_amd64.deb"
@@ -242,7 +242,7 @@
             }
           },
           "libcamera_dev_amd64": {
-            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "repoRuleId": "@@//modules:deb_archive.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.0.3-6_amd64.deb"
@@ -252,7 +252,7 @@
             }
           },
           "libcamera_armhf": {
-            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "repoRuleId": "@@//modules:deb_archive.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera0.0.3_0.0.3-6_armhf.deb"
@@ -262,7 +262,7 @@
             }
           },
           "libcamera_dev_armhf": {
-            "repoRuleId": "@@//:deb_package.bzl%deb_archive",
+            "repoRuleId": "@@//modules:deb_archive.bzl%deb_archive",
             "attributes": {
               "urls": [
                 "http://ftp.se.debian.org/debian/pool/main/libc/libcamera/libcamera-dev_0.0.3-6_armhf.deb"

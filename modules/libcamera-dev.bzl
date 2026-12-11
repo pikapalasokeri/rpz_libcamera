@@ -1,4 +1,4 @@
-load("//:deb_package.bzl", "deb_archive")
+load("//modules:deb_archive.bzl", "deb_archive")
 
 
 def libcamera_dev_impl(ctx):
