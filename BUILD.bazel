@@ -5,3 +5,9 @@ cc_binary(
     srcs = ["src/hello_world.cpp"],
     deps = ["//modules:libcamera_dev"],
 )
+
+cc_binary(
+    name = "example",
+    srcs = ["src/example.cpp"],
+    deps = ["//modules:libcamera_dev"],
+)
