@@ -5,6 +5,8 @@
 
 #include <libcamera/camera.h>
 #include <libcamera/camera_manager.h>
+#include <libcamera/control_ids.h>
+#include <libcamera/controls.h>
 #include <libcamera/framebuffer.h>
 #include <libcamera/framebuffer_allocator.h>
 
@@ -12,6 +14,19 @@ using namespace libcamera;
 using namespace std::chrono_literals;
 
 static std::shared_ptr<Camera> camera;
+static std::int32_t n_frames{ 0 };
+
+void
+setRequestControls(Request& request)
+{
+    std::int64_t const value_pair[2]{ 10000, 10000 };
+    request.controls().set(libcamera::controls::FrameDurationLimits,
+                           libcamera::Span<const std::int64_t, 2>(value_pair));
+    request.controls().set(controls::AeEnable, false);
+    request.controls().set(controls::ExposureTime,
+                           static_cast<std::int32_t>(5000));
+    request.controls().set(controls::AnalogueGain, 6.0f);
+}
 
 static void
 requestComplete(Request* request)
@@ -23,24 +38,28 @@ requestComplete(Request* request)
         };
         assert(buffers.size() == 1U);
 
-        for (auto bufferPair : buffers)
-        {
-            FrameBuffer* buffer{ bufferPair.second };
-            FrameMetadata const& metadata{ buffer->metadata() };
+        ++n_frames;
 
-            std::cout << " seq: " << std::setw(6) << std::setfill('0')
-                      << metadata.sequence << " bytesused: ";
+        // for (auto bufferPair : buffers)
+        //{
+        //     FrameBuffer* buffer{ bufferPair.second };
+        //     FrameMetadata const& metadata{ buffer->metadata() };
+        //
+        //     std::cout << " seq: " << std::setw(6) << std::setfill('0')
+        //               << metadata.sequence << " bytesused: ";
+        //
+        //     std::uint32_t nplane{ 0U };
+        //     for (FrameMetadata::Plane const& plane : metadata.planes())
+        //     {
+        //         std::cout << plane.bytesused;
+        //         if (++nplane < metadata.planes().size())
+        //             std::cout << "/";
+        //     }
+        //
+        //     std::cout << "\n";
+        // }
 
-            std::uint32_t nplane{ 0U };
-            for (FrameMetadata::Plane const& plane : metadata.planes())
-            {
-                std::cout << plane.bytesused;
-                if (++nplane < metadata.planes().size())
-                    std::cout << "/";
-            }
-
-            std::cout << std::endl;
-        }
+        setRequestControls(*request);
 
         request->reuse(Request::ReuseBuffers);
         camera->queueRequest(request);
@@ -61,18 +80,18 @@ main()
     camera = cm->get(cameraId);
 
     std::unique_ptr<CameraConfiguration> const config{
-        camera->generateConfiguration({ StreamRole::Viewfinder })
+        camera->generateConfiguration({ StreamRole::VideoRecording })
     };
 
     StreamConfiguration& streamConfig{ config->at(0) };
-    std::cout << "Default viewfinder configuration is: "
-              << streamConfig.toString() << std::endl;
+    std::cout << "Default configuration is: " << streamConfig.toString()
+              << std::endl;
 
     streamConfig.size.width  = 640;
     streamConfig.size.height = 480;
     config->validate();
-    std::cout << "Updated viewfinder configuration is: "
-              << streamConfig.toString() << std::endl;
+    std::cout << "Updated configuration is: " << streamConfig.toString()
+              << std::endl;
 
     camera->acquire();
     camera->configure(config.get());
@@ -114,11 +133,12 @@ main()
             return ret;
         }
 
+        setRequestControls(*request);
+
         requests.push_back(std::move(request));
     }
 
     camera->requestCompleted.connect(requestComplete);
-
     camera->start();
     for (std::unique_ptr<Request>& request : requests)
         camera->queueRequest(request.get());
@@ -130,5 +150,8 @@ main()
     camera->release();
     camera.reset();
     cm->stop();
+
+    std::cout << "num frames grabbed: " << n_frames
+              << "   fps: " << (n_frames / 5) << std::endl;
     return 0;
 }
