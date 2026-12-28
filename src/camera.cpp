@@ -4,6 +4,9 @@
 
 #include <libcamera/control_ids.h>
 #include <libcamera/controls.h>
+#include <libcamera/formats.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
 namespace
 {
@@ -20,9 +23,9 @@ setRequestControls(libcamera::Request& request)
 }
 }
 
-Camera::Camera(ProcessFrameFuncT process_frame_function)
+Camera::Camera(PutFrameFuncT put_frame_function)
   : camera_manager_{ std::make_unique<libcamera::CameraManager>() }
-  , process_frame_function_{ process_frame_function }
+  , put_frame_function_{ put_frame_function }
 {
     camera_manager_->start();
     std::string const camera_id{ camera_manager_->cameras()[0U]->id() };
@@ -36,7 +39,16 @@ Camera::Camera(ProcessFrameFuncT process_frame_function)
     libcamera::StreamConfiguration& stream_config{ config_->at(0) };
     stream_config.size.width  = 640;
     stream_config.size.height = 480;
+    stream_config.pixelFormat = libcamera::formats::YUYV;
     config_->validate();
+
+    for (libcamera::PixelFormat const& fmt :
+         stream_config.formats().pixelformats())
+    {
+        std::cout << "Supported format: " << fmt.toString() << std::endl;
+    }
+    std::cout << "Using configuration: " << stream_config.toString()
+              << std::endl;
 
     camera_->acquire();
     camera_->configure(config_.get());
@@ -62,6 +74,8 @@ Camera::Camera(ProcessFrameFuncT process_frame_function)
 
         setRequestControls(*request);
         requests_.push_back(std::move(request));
+
+        mapPlanePixels(*buffer);
     }
 
     camera_->requestCompleted.connect(this, &Camera::request_completed);
@@ -75,6 +89,7 @@ Camera::~Camera()
     camera_->release();
     camera_.reset();
     camera_manager_->stop();
+    unmapPlanePixels();
 }
 
 void
@@ -96,16 +111,42 @@ Camera::request_completed(libcamera::Request* request)
 {
     if (request->status() == libcamera::Request::RequestComplete)
     {
-        std::map<libcamera::Stream const*, libcamera::FrameBuffer*> const&
-          buffers{ request->buffers() };
+        libcamera::Request::BufferMap const& buffers{ request->buffers() };
         assert(buffers.size() == 1U);
 
-        Image img{};
-        // TODO: Copy pixels into img.
-        process_frame_function_(img);
+        // TODO: Put something like a shared_ptr that on destruction queues the
+        // request.
+        put_frame_function_();
 
         setRequestControls(*request);
         request->reuse(libcamera::Request::ReuseBuffers);
         camera_->queueRequest(request);
+    }
+}
+
+void
+Camera::mapPlanePixels(libcamera::FrameBuffer const& buffer)
+{
+    for (libcamera::FrameBuffer::Plane const& plane : buffer.planes())
+    {
+        void* memory{ mmap(nullptr,
+                           plane.length,
+                           PROT_READ,
+                           MAP_SHARED,
+                           plane.fd.get(),
+                           0) };
+        assert(memory != MAP_FAILED);
+        std::uint8_t* const pixels{ static_cast<std::uint8_t*>(memory) };
+        plane_pixels_[&plane] = Pixels{ pixels, plane.length };
+    }
+}
+
+void
+Camera::unmapPlanePixels()
+{
+    for (auto const& plane_and_pixels : plane_pixels_)
+    {
+        Pixels const& pixels{ plane_and_pixels.second };
+        munmap(static_cast<void*>(pixels.pixels), pixels.length);
     }
 }

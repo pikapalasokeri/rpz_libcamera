@@ -5,7 +5,7 @@ main()
 {
     // ColorDiffFindingPipeline pipeline{};
     // FrameProcessingQueue frame_queue{pipeline.getProcessCallback()};
-    auto callback = [](Image const&){};
+    auto callback = [](){};
     Camera camera{callback};
     camera.start();
     camera.stop();
