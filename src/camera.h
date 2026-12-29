@@ -9,16 +9,12 @@
 #include <libcamera/camera_manager.h>
 #include <libcamera/framebuffer_allocator.h>
 
-struct Pixels
-{
-    std::uint8_t* pixels;
-    std::uint32_t length;
-};
+#include "pixels.h"
 
 class Camera
 {
   public:
-    using PutFrameFuncT = std::function<void()> const;
+    using PutFrameFuncT = std::function<void(CustomDestructionPixels)> const;
 
     Camera(PutFrameFuncT process_frame_function);
     ~Camera();

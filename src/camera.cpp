@@ -114,9 +114,23 @@ Camera::request_completed(libcamera::Request* request)
         libcamera::Request::BufferMap const& buffers{ request->buffers() };
         assert(buffers.size() == 1U);
 
-        // TODO: Put something like a shared_ptr that on destruction queues the
-        // request.
-        put_frame_function_();
+        libcamera::FrameBuffer::Plane const& plane{
+            buffers.cbegin()->second->planes().front()
+        };
+        auto const pixels_it = plane_pixels_.find(&plane);
+        assert(pixels_it != plane_pixels_.end());
+
+        libcamera::Camera& camera{ *camera_ };
+        // This is a little bit weird. The unique_ptr doesn't own the data, it's
+        // just used for non-copyability and to queue the request on destruction
+        // (i.e. after Pixels is used). A better solution would be to create
+        // some custom class that doesn't own the date.
+        // TODO: Comment above.
+        CustomDestructionPixels pixels{ &pixels_it->second,
+                                        [&camera, request](Pixels*) mutable {
+                                            camera.queueRequest(request);
+                                        } };
+        put_frame_function_(std::move(pixels));
 
         setRequestControls(*request);
         request->reuse(libcamera::Request::ReuseBuffers);

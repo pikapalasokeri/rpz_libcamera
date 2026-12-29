@@ -4,13 +4,24 @@ cc_library(
     name = "camera",
     srcs = ["src/camera.cpp"],
     hdrs = ["src/camera.h"],
-    deps = ["//modules:libcamera_dev"],
+    deps = [
+        ":pixels",
+        "//modules:libcamera_dev",
+    ],
+)
+
+cc_library(
+    name = "pixels",
+    hdrs = ["src/pixels.h"],
 )
 
 cc_binary(
     name = "main",
     srcs = ["src/main.cpp"],
-    deps = ["//:camera"],
+    deps = [
+        ":camera",
+        ":pixels",
+    ],
 )
 
 cc_binary(
