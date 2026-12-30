@@ -123,8 +123,6 @@ Camera::request_completed(libcamera::Request* request)
         auto const pixels_it = plane_pixels_.find(&plane);
         assert(pixels_it != plane_pixels_.end());
 
-        libcamera::Camera& camera{ *camera_ };
-        bool& is_running{ is_running_ };
         // This is a little bit weird. The unique_ptr doesn't own the data, it's
         // just used for non-copyability and to queue the request on destruction
         // (i.e. after Pixels is used). A better solution would be to create
@@ -132,12 +130,13 @@ Camera::request_completed(libcamera::Request* request)
         // TODO: Comment above.
         CustomDestructionPixels pixels{
             &pixels_it->second,
-            [&camera, request, &is_running](Pixels*) mutable {
+            [camera = this->camera_, &is_running = this->is_running_, request](
+              Pixels*) mutable {
                 if (is_running)
                 {
                     setRequestControls(*request);
                     request->reuse(libcamera::Request::ReuseBuffers);
-                    camera.queueRequest(request);
+                    camera->queueRequest(request);
                 }
             }
         };
