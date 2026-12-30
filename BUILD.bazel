@@ -15,11 +15,20 @@ cc_library(
     hdrs = ["src/pixels.h"],
 )
 
+cc_library(
+    name = "frame_grabber",
+    hdrs = ["src/frame_grabber.h"],
+    deps = [
+        ":pixels",
+    ],
+)
+
 cc_binary(
     name = "main",
     srcs = ["src/main.cpp"],
     deps = [
         ":camera",
+        ":frame_grabber",
         ":pixels",
     ],
 )
