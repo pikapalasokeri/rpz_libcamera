@@ -129,7 +129,8 @@ Camera::request_completed(libcamera::Request* request)
         CustomDestructionPixels pixels{ &pixels_it->second,
                                         [&camera, request](Pixels*) mutable {
                                             setRequestControls(*request);
-                                            request->reuse(libcamera::Request::ReuseBuffers);
+                                            request->reuse(
+                                              libcamera::Request::ReuseBuffers);
                                             camera.queueRequest(request);
                                         } };
         put_frame_function_(std::move(pixels));
