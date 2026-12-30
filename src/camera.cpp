@@ -26,6 +26,7 @@ setRequestControls(libcamera::Request& request)
 Camera::Camera(PutFrameFuncT put_frame_function)
   : camera_manager_{ std::make_unique<libcamera::CameraManager>() }
   , put_frame_function_{ put_frame_function }
+  , is_running_{ false }
 {
     camera_manager_->start();
     std::string const camera_id{ camera_manager_->cameras()[0U]->id() };
@@ -98,11 +99,13 @@ Camera::start()
     camera_->start();
     for (std::unique_ptr<libcamera::Request>& request : requests_)
         camera_->queueRequest(request.get());
+    is_running_ = true;
 }
 
 void
 Camera::stop()
 {
+    is_running_ = false;
     camera_->stop();
 }
 
@@ -121,18 +124,23 @@ Camera::request_completed(libcamera::Request* request)
         assert(pixels_it != plane_pixels_.end());
 
         libcamera::Camera& camera{ *camera_ };
+        bool& is_running{ is_running_ };
         // This is a little bit weird. The unique_ptr doesn't own the data, it's
         // just used for non-copyability and to queue the request on destruction
         // (i.e. after Pixels is used). A better solution would be to create
         // some custom class that doesn't own the date.
         // TODO: Comment above.
-        CustomDestructionPixels pixels{ &pixels_it->second,
-                                        [&camera, request](Pixels*) mutable {
-                                            setRequestControls(*request);
-                                            request->reuse(
-                                              libcamera::Request::ReuseBuffers);
-                                            camera.queueRequest(request);
-                                        } };
+        CustomDestructionPixels pixels{
+            &pixels_it->second,
+            [&camera, request, &is_running](Pixels*) mutable {
+                if (is_running)
+                {
+                    setRequestControls(*request);
+                    request->reuse(libcamera::Request::ReuseBuffers);
+                    camera.queueRequest(request);
+                }
+            }
+        };
         put_frame_function_(std::move(pixels));
     }
 }

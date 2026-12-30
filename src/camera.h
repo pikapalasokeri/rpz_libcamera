@@ -35,6 +35,7 @@ class Camera
     std::unordered_map<libcamera::FrameBuffer::Plane const*, Pixels>
       plane_pixels_;
     PutFrameFuncT put_frame_function_;
+    bool is_running_;
 };
 
 #endif
