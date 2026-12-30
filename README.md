@@ -5,9 +5,9 @@ rpz_libcamera is a small repo for me to
 * practice bazel.
 
 The repo currently only contains a way to build and link a libcamera application on host (amd64) and target (raspberry pi zero) platforms:
-* `bazel build //:hello_world`
-* `bazel build //:hello_world --platforms=//platform:pi_zero`
-* `bazel build //:hello_world -c opt`
+* `bazel build //:main`
+* `bazel build //:main --platforms=//platform:pi_zero`
+* `bazel build //:main -c opt`
 
 ## System provided packages
 
